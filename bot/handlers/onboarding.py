@@ -98,7 +98,7 @@ async def process_ai_training(
 
             await state.clear()
             await message.answer(
-                f"{ai_turn.reply}\n\n"
+                f"{training_service.format_user_reply(ai_turn)}\n\n"
                 f"Результат сохранен в Postgres.\n"
                 f"Итог: {updated_draft.correct_answers}/{updated_draft.total_questions} "
                 f"({updated_draft.score_percent()}%).",
@@ -106,7 +106,10 @@ async def process_ai_training(
             )
             return
 
-        await message.answer(ai_turn.reply, reply_markup=cancel_keyboard())
+        await message.answer(
+            training_service.format_user_reply(ai_turn),
+            reply_markup=cancel_keyboard(),
+        )
     except ValueError as exc:
         await message.answer(str(exc), reply_markup=cancel_keyboard())
     except Exception:

@@ -43,6 +43,15 @@ class TrainingService:
 
         return updated
 
+    @staticmethod
+    def format_user_reply(ai_turn: TrainingAssistantTurn) -> str:
+        reply = ai_turn.reply.strip()
+        if ai_turn.phase == "testing" and ai_turn.next_question:
+            question = ai_turn.next_question.strip()
+            if question.lower() not in reply.lower():
+                reply = f"{reply}\n\n{question}"
+        return reply
+
     async def create_result(
         self,
         repository: TrainingResultRepository,
